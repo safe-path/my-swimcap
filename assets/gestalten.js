@@ -1920,6 +1920,9 @@
       logo: '(keins)', sprache: 'de', logo_url: '',
       /* Zusätzlich für das Konfigurator-Szenario in Make */
       quelle: 'konfigurator', telefon: tel, hinweise: hinweis, stueck: p.m,
+      /* Gestaltungswünsche aus "Ihr gestaltet für uns" als eigenes Feld, damit
+         Make sie in Kunden- und Teammail sichtbar zeigen kann (Ben, 10.12.2026) */
+      wuensche: st.modus === 'service' ? (st.service.notiz || '').trim().slice(0, 2000) : '',
       termin_text: $('#kTermin').value ? datumKurz(new Date($('#kTermin').value + 'T12:00')) : 'kein fester Termin',
       preis: `${euro(p.brutto)} brutto · ${postenText(p)} · ${p.zeile}-farbig${p.ueber ? ' · Rest im Angebot' : ''}`
     };
