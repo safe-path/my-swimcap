@@ -841,6 +841,7 @@ document.querySelectorAll('.q button').forEach(function(btn){
          zeigt Make schon in allen Mails und in der DB, eigenes Feld für später */
       data.vorschau_url=window.__vorschauUrl||'';
       if(window.__vorschauUrl)data.notiz=(data.notiz?data.notiz+'\n\n':'')+'Design-Vorschau aus dem Konfigurator: '+window.__vorschauUrl;
+      if(window.__ohneDesign)data.notiz='Kein eigenes Design im Konfigurator: Die Gestaltung übernimmt MySwimcap.'+(data.notiz?'\n\n'+data.notiz:'');
       try{fetch('https://hook.eu2.make.com/4bwqb1defy559ktpwosj9u11kx3x7x6m',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){}}
     if(window.__logoUpload){window.__logoUpload.then(scFinish,scFinish);}else{scFinish();}
     steps.forEach(function(s){s.classList.remove('active');});fnav.style.display='none';meta.style.display='none';fill.style.width='100%';thanks.classList.add('show');}
@@ -920,6 +921,8 @@ document.querySelectorAll('.q button').forEach(function(btn){
     /* Design-Vorschau aus dem Konfigurator: geht als Link in die Anmerkungen (Ben, 17.12.2026) */
     var vs=q.get('vorschau');
     if(vs&&/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/logos\//.test(vs)) window.__vorschauUrl=vs;
+    /* Nichts selbst gestaltet: Bemerkung statt leerer Vorschau (Thomas, 17.12.2026) */
+    window.__ohneDesign=q.get('design')==='keins';
     updateNext();
     history.replaceState(null,'',location.pathname+location.hash);
   })();

@@ -2268,15 +2268,19 @@
     });
     btn.classList.add('laedt');
     btn.disabled = true;
-    /* Auf diesem Weg ging bisher kein Bild ans Team (Ben, 17.12.2026). Die
-       Design-Vorschau (bedruckte Seiten nebeneinander) kommt deshalb in den
-       Bucket, das Formular hängt den Link an die Anfrage. Klappt das nicht,
-       geht es ohne Vorschau weiter. */
-    const vorschau = designBild()
+    /* Auf diesem Weg ging bisher kein Bild ans Team (Ben, 17.12.2026). Wer
+       selbst gestaltet hat, schickt die Design-Vorschau (bedruckte Seiten
+       nebeneinander) als Link mit. Wer nichts gestaltet hat (»Ihr gestaltet
+       für uns« oder leere Kappe), bekommt statt einer leeren Vorschau eine
+       Bemerkung (Thomas, 17.12.2026). Klappt der Upload nicht, geht es ohne
+       Vorschau weiter. */
+    const mitDesign = st.modus === 'selbst' && sichtbare('vorne').length + sichtbare('hinten').length > 0;
+    const vorschau = !mitDesign ? Promise.resolve('') : designBild()
       .then((b) => fetch('data:image/jpeg;base64,' + b))
       .then((r) => r.blob())
       .then((blob) => hochladen(blob, 'design-vorschau.jpg'))
       .catch(() => '');
+    if (!mitDesign) q.set('design', 'keins');
     Promise.all([logoHochladen(), vorschau]).then(([url, bild]) => {
       if (url) q.set('logo', url);
       if (bild) q.set('vorschau', bild);
