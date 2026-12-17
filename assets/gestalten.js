@@ -2268,8 +2268,18 @@
     });
     btn.classList.add('laedt');
     btn.disabled = true;
-    logoHochladen().then((url) => {
+    /* Auf diesem Weg ging bisher kein Bild ans Team (Ben, 17.12.2026). Die
+       Design-Vorschau (bedruckte Seiten nebeneinander) kommt deshalb in den
+       Bucket, das Formular hängt den Link an die Anfrage. Klappt das nicht,
+       geht es ohne Vorschau weiter. */
+    const vorschau = designBild()
+      .then((b) => fetch('data:image/jpeg;base64,' + b))
+      .then((r) => r.blob())
+      .then((blob) => hochladen(blob, 'design-vorschau.jpg'))
+      .catch(() => '');
+    Promise.all([logoHochladen(), vorschau]).then(([url, bild]) => {
       if (url) q.set('logo', url);
+      if (bild) q.set('vorschau', bild);
       location.href = '/?' + q.toString() + '#anfrage';
     });
   }
